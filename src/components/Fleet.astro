@@ -1,0 +1,59 @@
+---
+import { site, whatsappLink } from "../data/site";
+import TruckIllustration from "./TruckIllustration.astro";
+
+const features = [
+  "Carrocería cerrada tipo furgón",
+  "Protección total contra lluvia y polvo del camino",
+  "Ideal para carga general y mercadería sensible",
+  "Mantenimiento al día para viajes seguros",
+];
+---
+
+<section id="flota" class="bg-slate-100 py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="text-sm font-bold uppercase tracking-widest text-orange-600">Nuestra flota</span>
+      <h2 class="mt-3 font-display text-3xl font-extrabold text-slate-900 sm:text-4xl">
+        Chevrolet NQR con carrocería cerrada
+      </h2>
+      <p class="mt-4 text-lg text-slate-600">
+        Un camión robusto y confiable, preparado para el transporte de carga por carretera con la máxima protección para tu mercadería.
+      </p>
+    </div>
+
+    <div class="mt-14 grid items-center gap-10 rounded-3xl bg-white p-8 shadow-sm sm:p-12 lg:grid-cols-2">
+      <TruckIllustration class="w-full" />
+
+      <div>
+        <h3 class="font-display text-2xl font-bold text-slate-900">
+          {site.truck.brand} {site.truck.model} · Furgón {site.truck.plate}
+        </h3>
+        <p class="mt-3 text-slate-600">
+          {site.truck.bodyType}, especialmente equipado para el transporte de carga general por carretera en rutas del sur de Chile.
+        </p>
+
+        <ul class="mt-6 space-y-3">
+          {features.map((feature) => (
+            <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 flex-shrink-0 text-orange-600" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+              </svg>
+              {feature}
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href={whatsappLink(`Hola ${site.name}, quisiera consultar disponibilidad del camión ${site.truck.brand} ${site.truck.model} para transportar carga.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 inline-flex items-center justify-center rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-700"
+          style="background-color:#0b1526"
+        >
+          Consultar disponibilidad
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

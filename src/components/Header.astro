@@ -1,0 +1,93 @@
+---
+import { site, whatsappLink } from "../data/site";
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="#inicio" class="flex items-center gap-2">
+      <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900" style="background-color:#0b1526">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6 text-orange-500" fill="currentColor">
+          <path d="M3 6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v3h2.382a2 2 0 0 1 1.789 1.106l1.618 3.236A1 1 0 0 1 20 14v3a1 1 0 0 1-1 1h-1a2.5 2.5 0 0 1-5 0H9a2.5 2.5 0 0 1-5 0H3a1 1 0 0 1-1-1V6zm14 8.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0zM6.5 17a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+        </svg>
+      </span>
+      <span class="font-display leading-tight">
+        <span class="block text-base font-bold tracking-tight text-slate-900 sm:text-lg">{site.name}</span>
+        <span class="block text-[11px] font-semibold uppercase tracking-widest text-orange-600">Carga por carretera</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex">
+      {site.nav.map((item) => (
+        <a href={item.href} class="text-sm font-semibold text-slate-700 transition hover:text-orange-600">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href={`tel:${site.phone}`} class="text-sm font-bold text-slate-900 hover:text-orange-600">
+        {site.phoneDisplay}
+      </a>
+      <a
+        href={whatsappLink(`Hola ${site.name}, quisiera cotizar un transporte de carga.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full bg-orange-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-600"
+      >
+        Cotizar ahora
+      </a>
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 lg:hidden"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white lg:hidden">
+    <div class="space-y-1 px-4 py-3">
+      {site.nav.map((item) => (
+        <a href={item.href} class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">
+          {item.label}
+        </a>
+      ))}
+      <a href={`tel:${site.phone}`} class="block rounded-lg px-3 py-2 text-sm font-bold text-slate-900">
+        Llamar: {site.phoneDisplay}
+      </a>
+      <a
+        href={whatsappLink(`Hola ${site.name}, quisiera cotizar un transporte de carga.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 block rounded-full bg-orange-500 px-4 py-2.5 text-center text-sm font-bold text-white"
+      >
+        Cotizar por WhatsApp
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  toggle?.addEventListener("click", () => {
+    const isHidden = menu?.classList.contains("hidden");
+    menu?.classList.toggle("hidden");
+    toggle.setAttribute("aria-expanded", String(Boolean(isHidden)));
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menu.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>

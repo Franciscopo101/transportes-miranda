@@ -1,0 +1,63 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 960 460"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-labelledby="truckTitle truckDesc"
+>
+  <title id="truckTitle">Camión Chevrolet NQR de Transportes Miranda</title>
+  <desc id="truckDesc">Ilustración de camión de carga con carrocería cerrada, furgón blanco con franja naranja y logo Transportes Miranda, cabina azul marino.</desc>
+
+  <ellipse cx="480" cy="410" rx="420" ry="26" fill="#000000" opacity="0.16" />
+
+  <g>
+    <rect x="60" y="120" width="560" height="230" rx="14" fill="#f8fafc" stroke="#0b1526" stroke-width="4" />
+    <rect x="60" y="120" width="560" height="52" rx="10" fill="#0b1526" />
+    <text x="90" y="156" font-family="Poppins, sans-serif" font-size="30" font-weight="700" fill="#ffffff" letter-spacing="1">TRANSPORTES</text>
+
+    <rect x="60" y="300" width="560" height="24" fill="#f97316" />
+
+    <text x="90" y="250" font-family="Poppins, sans-serif" font-size="42" font-weight="800" fill="#0b1526" letter-spacing="0.5">MIRANDA</text>
+    <text x="92" y="278" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#475569" letter-spacing="3">TRANSPORTE DE CARGA POR CARRETERA</text>
+
+    <g opacity="0.9">
+      <rect x="500" y="200" width="90" height="70" rx="6" fill="#0b1526" opacity="0.06" />
+      <path d="M508 260 l16 -46 h16 l-14 46 z" fill="#f97316" />
+      <path d="M534 260 l16 -46 h16 l-14 46 z" fill="#0b1526" opacity="0.85" />
+    </g>
+  </g>
+
+  <g>
+    <path
+      d="M620 150 h95 c14 0 27 7 34 19 l46 79 c5 8 7 17 7 27 v65 c0 12 -9 21 -21 21 h-161 z"
+      fill="#0f3a63"
+      stroke="#0b1526"
+      stroke-width="4"
+    />
+    <path d="M652 176 h58 c7 0 13 3 17 9 l30 51 h-105 z" fill="#bfe3ff" stroke="#0b1526" stroke-width="3" />
+    <rect x="627" y="300" width="150" height="16" fill="#f97316" />
+    <circle cx="648" cy="238" r="6" fill="#fde68a" stroke="#0b1526" stroke-width="2" />
+    <rect x="700" y="330" width="70" height="26" rx="4" fill="#f8fafc" stroke="#0b1526" stroke-width="3" />
+    <text x="712" y="349" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0b1526">NQR·919</text>
+    <rect x="612" y="222" width="14" height="30" rx="4" fill="#0b1526" />
+  </g>
+
+  <rect x="60" y="336" width="740" height="14" rx="4" fill="#0b1526" />
+
+  <g stroke="#0b1526" stroke-width="4">
+    <circle cx="185" cy="366" r="46" fill="#111827" />
+    <circle cx="185" cy="366" r="20" fill="#cbd5e1" />
+    <circle cx="430" cy="366" r="46" fill="#111827" />
+    <circle cx="430" cy="366" r="20" fill="#cbd5e1" />
+    <circle cx="700" cy="366" r="46" fill="#111827" />
+    <circle cx="700" cy="366" r="20" fill="#cbd5e1" />
+  </g>
+</svg>

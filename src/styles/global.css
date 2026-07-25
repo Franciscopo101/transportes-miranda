@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #060c1a;
+  --color-navy-900: #0b1526;
+  --color-navy-800: #101f38;
+  --color-navy-700: #172b4d;
+  --color-navy-600: #1f3a63;
+
+  --color-orange-600: #ea580c;
+  --color-orange-500: #f97316;
+  --color-orange-400: #fb923c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.bg-road-pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(255 255 255 / 25%) 0px,
+    rgb(255 255 255 / 25%) 40px,
+    transparent 40px,
+    transparent 80px
+  );
+}

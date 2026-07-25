@@ -1,0 +1,66 @@
+---
+import { site, whatsappLink } from "../data/site";
+import TruckIllustration from "./TruckIllustration.astro";
+---
+
+<section id="inicio" class="relative overflow-hidden bg-navy-900" style="background-color:#0b1526">
+  <div class="pointer-events-none absolute inset-0 bg-road-pattern opacity-[0.06]"></div>
+  <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-24">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-orange-400">
+        {site.city} · {site.region}
+      </span>
+
+      <h1 class="mt-6 font-display text-4xl font-extrabold leading-[1.1] text-balance text-white sm:text-5xl lg:text-6xl">
+        Transporte de carga por carretera con carrocería cerrada
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+        En <strong class="text-white">{site.name}</strong> movemos tu mercadería con seguridad y puntualidad desde {site.city} hacia
+        toda la Región de Los Ríos, La Araucanía y el resto de Chile. Furgón cerrado que protege tu carga del clima y de terceros.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+        <a
+          href={whatsappLink(`Hola ${site.name}, quisiera cotizar un transporte de carga.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-600"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.06h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.4c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.26 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.04-.38-1.99-1.22-.73-.66-1.23-1.46-1.37-1.71-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.24-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.57.12.16 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.28z"/>
+          </svg>
+          Cotizar por WhatsApp
+        </a>
+        <a
+          href={`tel:${site.phone}`}
+          class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/20 px-7 py-3.5 text-base font-bold text-white transition hover:bg-white/10"
+        >
+          Llamar {site.phoneDisplay}
+        </a>
+      </div>
+
+      <dl class="mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
+        <div>
+          <dt class="text-2xl font-extrabold text-white sm:text-3xl">100%</dt>
+          <dd class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-400">Carga cerrada</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-extrabold text-white sm:text-3xl">24/7</dt>
+          <dd class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-400">Coordinación</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-extrabold text-white sm:text-3xl">Los Ríos</dt>
+          <dd class="mt-1 text-xs font-medium uppercase tracking-wide text-slate-400">y sur de Chile</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative">
+      <div class="absolute inset-0 -z-10 rounded-3xl bg-gradient-to-tr from-orange-500/10 to-transparent"></div>
+      <TruckIllustration class="w-full drop-shadow-2xl" />
+    </div>
+  </div>
+</section>
